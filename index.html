@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Nucleus - Secure On-Premise AI Document Intelligence</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .slide {
+            min-height: 100vh;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Title and Conclusion slides - Dark gradient matching ProcessArch */
+        .slide-title, .slide-conclusion {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            color: white;
+            text-align: center;
+        }
+
+        /* Content slides - Light background */
+        .slide-content {
+            background: #f8fafc;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .logo {
+            width: 150px;
+            height: 150px;
+            /* ensure perfect circle */
+            object-fit: contain;
+            /* or 'cover' if you want it fully filled */
+            border-radius: 50%;
+            /* makes it round */
+            background: white;
+            /* optional: nice contrast on gradient */
+            padding: 12px;
+            /* optional: breathing space */
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: #0f172a;
+        }
+
+        .slide-title h2, .slide-conclusion h2 {
+            color: white;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #334155;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.85;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #334155;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .problem-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #ef4444;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .problem-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .problem-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .problem-text {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-text {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .process-step {
+            flex: 1;
+            text-align: center;
+            background: white;
+            padding: 2rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .process-step:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            right: -2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: #334155;
+            font-weight: bold;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: #334155;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        .step-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-text {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .capability-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .capability-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .capability-text {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .timeline {
+            margin: 2rem 0;
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #334155;
+        }
+
+        .timeline-week {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-text {
+            color: #64748b;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .impact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .impact-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #334155;
+            margin-bottom: 0.5rem;
+        }
+
+        .impact-label {
+            font-size: 1rem;
+            color: #1e293b;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .impact-text {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .quote-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin: 2rem 0;
+            border-left: 4px solid #334155;
+        }
+
+        .quote-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .quote-author {
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .cta-text {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: transform 0.2s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: white;
+            color: #0f172a;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .checkmarks {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+            flex-wrap: wrap;
+        }
+
+        .checkmark {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .company-info {
+            text-align: center;
+            margin-top: 2rem;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            .problem-grid, .features-grid, .capabilities-grid { grid-template-columns: 1fr; }
+            .impact-grid { grid-template-columns: 1fr; }
+            .process-steps { flex-direction: column; }
+            .process-step:not(:last-child)::after { 
+                content: '↓'; 
+                right: auto;
+                left: 50%;
+                top: auto;
+                bottom: -2rem;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Slide 1: Title -->
+    <div class="slide slide-title">
+        <div class="container">
+            <img src="./PGAGI_LOGO.png" alt="PG-AGI Logo" class="logo">
+            <h1>AI NUCLEUS</h1>
+            <p class="subtitle">Secure On-Premise AI Document Intelligence Platform</p>
+            <p class="tagline">Search, analyze, and interact with internal documents using natural language—without data ever leaving your infrastructure</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">On-Premise</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">Zero</div>
+                    <div class="stat-label">External Data Transfer</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">Air-Gap</div>
+                    <div class="stat-label">Compatible</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: The Problem -->
+    <div class="slide slide-content">
+        <div class="container">
+            <h2>The Challenge</h2>
+            <p class="tagline">Enterprise document intelligence faces critical security and efficiency barriers</p>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">🔒</div>
+                    <div class="problem-title">Data Security Risks</div>
+                    <div class="problem-text">Cloud-based AI solutions require sensitive documents to leave the organization, creating compliance and confidentiality concerns</div>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">🔍</div>
+                    <div class="problem-title">Inefficient Document Search</div>
+                    <div class="problem-text">Traditional search tools lack semantic understanding, forcing employees to manually sift through thousands of documents</div>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">👥</div>
+                    <div class="problem-title">Access Control Gaps</div>
+                    <div class="problem-text">Generic AI tools cannot enforce enterprise RBAC policies, risking unauthorized access to confidential information</div>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">⚙️</div>
+                    <div class="problem-title">Integration Complexity</div>
+                    <div class="problem-text">Disconnected from organizational systems like SAP, requiring manual document uploads and metadata management</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Solution Overview -->
+    <div class="slide slide-content">
+        <div class="container">
+            <h2>Meet AI Nucleus</h2>
+            <p class="tagline">Enterprise-grade AI document intelligence that never leaves your infrastructure</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🏢</div>
+                    <div class="feature-title">100% On-Premise Deployment</div>
+                    <div class="feature-text">All components run within your private data center or on-prem cloud. Zero mandatory external dependencies. Air-gap compatible by design.</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <div class="feature-title">Advanced RAG Pipeline</div>
+                    <div class="feature-text">Semantic search with intelligent chunking, hybrid retrieval (semantic + keyword), re-ranking, and grounded AI responses to prevent hallucinations.</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <div class="feature-title">Enterprise RBAC Enforcement</div>
+                    <div class="feature-text">Document-level and query-level access control integrated with your organizational hierarchy, ensuring users only see what they're authorized to access.</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔗</div>
+                    <div class="feature-title">SAP & System Integration</div>
+                    <div class="feature-text">Automated document ingestion from SAP and internal systems via APIs or secure RPA, with automatic role mapping and metadata synchronization.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: How It Works -->
+    <div class="slide slide-content">
+        <div class="container">
+            <h2>How It Works</h2>
+            <p class="tagline">Seamless deployment and intelligent automation in three steps</p>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Configure Discovery</div>
+                    <div class="step-text">Define document sources, user roles, and access policies. Connect to SAP or internal systems for automated ingestion.</div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Intelligent Indexing</div>
+                    <div class="step-text">AI processes documents with semantic embeddings, metadata extraction, and RBAC-aware indexing—all within your infrastructure.</div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Natural Language Query</div>
+                    <div class="step-text">Users ask questions in plain language. AI retrieves relevant context, generates grounded answers, and provides source citations.</div>
+                </div>
+            </div>
+            <div style="background: white; padding: 2rem; border-radius: 12px; margin-top: 2rem; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+                <h3>Built on Your Pre-MVP Foundation</h3>
+                <p style="color: #64748b;">We strengthen your existing system by enhancing the RAG pipeline, access control, document management, and enterprise integrations—delivering a stable MVP ready for scale.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Core Capabilities -->
+    <div class="slide slide-content">
+        <div class="container">
+            <h2>Core Capabilities</h2>
+            <p class="tagline">Advanced AI features designed for enterprise security and efficiency</p>
+            <div class="capabilities-grid">
+                <div class="capability-card">
+                    <div class="capability-title">🎯 Semantic Document Search</div>
+                    <div class="capability-text">Natural language understanding enables employees to find information using conversational queries, not keyword matching. AI understands context, synonyms, and intent.</div>
+                </div>
+                <div class="capability-card">
+                    <div class="capability-title">📊 Multi-Format Support</div>
+                    <div class="capability-text">Processes PDFs, DOCX, PPT, Excel, scanned documents, and emails. Handles structured, semi-structured, and unstructured data with intelligent extraction.</div>
+                </div>
+                <div class="capability-card">
+                    <div class="capability-title">🔐 Role-Based Access Control</div>
+                    <div class="capability-text">Enforces organizational hierarchy and permissions at every layer. Documents are filtered by user role before retrieval, ensuring zero unauthorized access.</div>
+                </div>
+                <div class="capability-card">
+                    <div class="capability-title">📝 Audit & Compliance</div>
+                    <div class="capability-text">Complete audit trail for all queries, document access, and system actions. Supports ISO, SOC2, GDPR compliance requirements with encryption at rest and in transit.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: System Architecture -->
+    <div class="slide slide-content">
+        <div class="container">
+            <h2>System Architecture</h2>
+            <p class="tagline">Containerized, air-gap compatible, and enterprise-ready infrastructure</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🐳</div>
+                    <div class="feature-title">Containerized Deployment</div>
+                    <div class="feature-text">All services run as Docker containers within your private data center, enabling predictable deployments, simplified upgrades, and strict runtime isolation.</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🗄️</div>
+                    <div class="feature-title">Private Data Layer</div>
+                    <div class="feature-text">PostgreSQL/MongoDB for metadata and access control. Object storage for documents and embeddings. Vector database for semantic retrieval—all on-premise.</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <div class="feature-title">On-Prem LLM Integration</div>
+                    <div class="feature-text">Private LLM and embedding models run locally with zero external API calls. Grounded responses with citation tracking to prevent hallucinations.</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <div class="feature-title">Security Hardening</div>
+                    <div class="feature-text">TLS 1.3 for internal communication, encryption at rest for documents and databases, JWT authentication, and comprehensive audit logging for all actions.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Timeline -->
+    <div class="slide slide-content">
+        <div class="container">
+            <h2>Tentative 3-Week Delivery Timeline</h2>
+            <p class="tagline">Agile development building on your existing Pre-MVP foundation</p>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-week">Week 1: Foundation Alignment & Core Hardening</div>
+                    <div class="timeline-text">Review existing Pre-MVP architecture, finalize MVP scope, stabilize backend services, refine RBAC data models, and enhance frontend UI for document management and chat interaction.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-week">Week 2: RAG Pipeline Optimization & Integrations</div>
+                    <div class="timeline-text">Enhance RAG retrieval with improved chunking and re-ranking, validate on-prem LLM performance, integrate SAP/organizational systems via API or RPA, and extend admin monitoring capabilities.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-week">Week 3: Testing, Security & On-Prem Deployment</div>
+                    <div class="timeline-text">End-to-end system testing, RBAC validation, performance optimization, security hardening (TLS, encryption, audit logs), air-gap compatibility verification, and containerized deployment with documentation.</div>
+                </div>
+            </div>
+            <div style="background: white; padding: 1.5rem; border-radius: 12px; margin-top: 2rem; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); text-align: center;">
+                <p style="color: #64748b; font-style: italic;">Timeline is subject to adjustment based on codebase review and optimization requirements</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Call to Action -->
+    <div class="slide slide-conclusion">
+        <div class="container">
+            <img src="./PGAGI_LOGO.png" alt="PG-AGI Logo" class="logo">
+            <h2>Secure AI Document Intelligence Without Compromise</h2>
+            <p class="cta-text">Transform your document search and analysis while keeping all data within your infrastructure</p>
+            <div class="cta-buttons">
+                <a href="https://pgagi.in/" class="btn btn-primary">Schedule Demo</a>
+                <a href="https://docs.google.com/document/d/1oIEJdA2nQhOOAlw9AJy9EP4oquwbx07EJEDmOCu8YdI/edit?usp=sharing" class="btn btn-secondary">View Technical Details</a>
+            </div>
+            <div class="checkmarks">
+                <div class="checkmark">✓ 100% On-Premise</div>
+                <div class="checkmark">✓ Air-Gap Compatible</div>
+                <div class="checkmark">✓ Enterprise RBAC</div>
+                <div class="checkmark">✓ Zero External Dependencies</div>
+            </div>
+            <div class="company-info">
+                <p style="font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem;">Powered by PG-AGI</p>
+                <p>45+ AI Specialists | Trusted by Leading Enterprises</p>
+                <p style="margin-top: 1rem;">contact@pgagi.com | pgagi.in</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
